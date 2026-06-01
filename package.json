@@ -1,36 +1,31 @@
 {
-  "name": "app",
+  "name": "fransparty",
+  "author": "AMidili <tonywinslow@yahoo.com>",
+  "license": "MIT",
   "private": true,
-  "packageManager": "yarn@4.13.0",
-  "engines": {
-    "node": "25.9.0"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.0"
-  },
-  "scripts": {
-    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
-    "build:watch": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets --watch",
-    "build:css:compile": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
-    "build:css:prefix": "postcss ./app/assets/builds/application.css --use=autoprefixer --output=./app/assets/builds/application.css",
-    "build:css": "yarn build:css:compile && yarn build:css:prefix",
-    "build:css:watch": "nodemon --watch ./app/assets/stylesheets/ --ext scss --exec \"yarn build:css\"",
-    "watch:css": "nodemon --watch ./app/assets/stylesheets/ --ext scss --exec \"yarn build:css\""
-  },
   "dependencies": {
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
     "@popperjs/core": "^2.11.8",
     "@rails/activestorage": "^8.1.300",
-    "autoprefixer": "^10.4.27",
+    "autoprefixer": "^10.5.0",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
-    "nodemon": "^3.1.14",
-    "postcss": "^8.5.8",
+    "esbuild": "^0.28.0",
     "postcss-cli": "^11.0.1",
-    "sass": "^1.99.0"
+    "sass": "^1.100.0",
+    "what-input": "^5.2.12"
   },
-  "browserslist": [
-    "defaults"
-  ]
+  "packageManager": "yarn@4.15.0+sha512.07ec708ac11e2eaa4ea2b04cfbb272812f7e74a753f1595eaef4486c663a98306a30cca3e6fc40f7a0b168dcfb3a2490b6a5e0501e20fb69cc36f563dd161c53",
+  "engines": {
+    "yarn": ">=4.15.0",
+    "node": ">=26.2.0",
+    "npm": "please-use-yarn"
+  },
+  "scripts": {
+    "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds --public-path=assets",
+    "build:watch": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds --public-path=assets --watch",
+    "build:css": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
+    "build:css:watch": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules --watch"
+  }
 }
