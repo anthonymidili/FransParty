@@ -9,10 +9,12 @@ services:
   web:
     build: .
     command: bundle exec passenger start
-    env_file: .env
     environment:
+      RAILS_ENV: development
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5432/${POSTGRES_DB}
       REDIS_URL: redis://host.docker.internal:6379/0
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
       LD_PRELOAD: ""
     volumes:
       - .:/app
@@ -27,11 +29,13 @@ services:
 
   worker:
     build: .
-    command: bundle exec sidekiq
-    env_file: .env
+    command: bundle exec sidekiq -C config/sidekiq.yml
     environment:
+      RAILS_ENV: development
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5432/${POSTGRES_DB}
       REDIS_URL: redis://host.docker.internal:6379/0
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
       LD_PRELOAD: ""
     volumes:
       - .:/app
@@ -44,16 +48,15 @@ services:
 
   js:
     build: .
-    command: yarn build:watch
+    command: sh -c "yes | yarn build:watch"
     environment:
       RAILS_ENV: development
       LD_PRELOAD: ""
+      CHOKIDAR_USEPOLLING: "true"
     volumes:
       - .:/app
       - /app/node_modules
       - /app/tmp
-    stdin_open: true
-    tty: true
     depends_on:
       - web
 
@@ -63,6 +66,7 @@ services:
     environment:
       RAILS_ENV: development
       LD_PRELOAD: ""
+      CHOKIDAR_USEPOLLING: "true"
     volumes:
       - .:/app
       - /app/node_modules

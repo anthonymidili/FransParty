@@ -16,10 +16,10 @@
     "sass": "^1.100.0",
     "what-input": "^5.2.12"
   },
-  "packageManager": "yarn@4.15.0+sha512.07ec708ac11e2eaa4ea2b04cfbb272812f7e74a753f1595eaef4486c663a98306a30cca3e6fc40f7a0b168dcfb3a2490b6a5e0501e20fb69cc36f563dd161c53",
+  "packageManager": "yarn@4.17.0",
   "engines": {
-    "yarn": ">=4.15.0",
-    "node": ">=26.2.0",
+    "yarn": ">=4.17.0",
+    "node": ">=24.15.0 || >=26.2.0",
     "npm": "please-use-yarn"
   },
   "scripts": {
