@@ -14,7 +14,13 @@ class PhotosController < ApplicationController
 
     respond_to do |format|
       format.html
-      format.turbo_stream
+      format.turbo_stream do
+        if @page > 1
+          render :index
+        else
+          render :index, formats: :html, content_type: "text/html"
+        end
+      end
     end
   end
 
@@ -30,7 +36,7 @@ class PhotosController < ApplicationController
       rescue => e
         Rails.logger.error "Failed to enqueue GenerateVariantsJob: #{e.message}"
       end
-      redirect_to photos_path, notice: "Photos uploaded successfully!"
+      redirect_to root_path, notice: "Photos uploaded successfully!"
     else
       render :new, status: :unprocessable_entity
     end
@@ -41,13 +47,13 @@ class PhotosController < ApplicationController
     image = @photo.images.find { |img| img.blob.signed_id == params[:signed_id] }
     image&.purge_later
     @photo.destroy if @photo.reload.images.none?
-    redirect_to photos_path, notice: "Photo deleted."
+    redirect_to root_path, notice: "Photo deleted."
   end
 
   def destroy
     @photo = Photo.find(params[:id])
     @photo.destroy
-    redirect_to photos_path, notice: "Photo deleted."
+    redirect_to root_path, notice: "Photo deleted."
   end
 
   private
